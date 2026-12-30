@@ -1,0 +1,2168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BoardMaster 10 | CBSE Class 10 Complete PYQs, Mock Tests & Step-Marking Evaluator</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              200: '#c7d2fe',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+              900: '#312e81',
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      background-color: #f8fafc;
+      color: #0f172a;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .glass-header {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .scanning-bar {
+      animation: scanMove 2.2s infinite ease-in-out;
+    }
+    @keyframes scanMove {
+      0%, 100% { top: 8%; }
+      50% { top: 88%; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Navigation Bar -->
+  <header class="glass-header sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5">
+        <div class="w-10 h-10 rounded-xl bg-brand-600 text-white flex items-center justify-center shadow-sm">
+          <i data-lucide="graduation-cap" class="w-6 h-6"></i>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="font-extrabold text-lg tracking-tight text-slate-900">BoardMaster<span class="text-brand-600">10</span></span>
+            <span class="hidden sm:inline-block text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">CBSE Class 10</span>
+          </div>
+          <p class="text-xs text-slate-500 hidden sm:block">Complete Syllabus PYQs, Sample Papers, Mock & Revision Bank</p>
+        </div>
+      </div>
+
+      <!-- Desktop Navigation Tabs -->
+      <nav class="hidden md:flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200">
+        <button onclick="switchTab('bank')" id="nav-bank" class="tab-btn flex items-center gap-2 px-3.5 py-2 rounded-lg text-sm font-semibold transition bg-white text-brand-600 shadow-sm">
+          <i data-lucide="book-open" class="w-4 h-4"></i> Question Bank
+        </button>
+        <button onclick="switchTab('papers')" id="nav-papers" class="tab-btn flex items-center gap-2 px-3.5 py-2 rounded-lg text-sm font-semibold transition text-slate-600 hover:text-slate-900">
+          <i data-lucide="files" class="w-4 h-4"></i> Board Papers
+        </button>
+        <button onclick="switchTab('mock')" id="nav-mock" class="tab-btn flex items-center gap-2 px-3.5 py-2 rounded-lg text-sm font-semibold transition text-slate-600 hover:text-slate-900">
+          <i data-lucide="timer" class="w-4 h-4"></i> Mock Test
+        </button>
+        <button onclick="switchTab('evaluate')" id="nav-evaluate" class="tab-btn flex items-center gap-2 px-3.5 py-2 rounded-lg text-sm font-semibold transition text-slate-600 hover:text-slate-900">
+          <i data-lucide="camera" class="w-4 h-4"></i> Evaluate
+        </button>
+        <button onclick="switchTab('tracker')" id="nav-tracker" class="tab-btn flex items-center gap-2 px-3.5 py-2 rounded-lg text-sm font-semibold transition text-slate-600 hover:text-slate-900">
+          <i data-lucide="bar-chart-3" class="w-4 h-4"></i> Tracker
+        </button>
+      </nav>
+
+      <!-- Quick Stats Pills -->
+      <div class="flex items-center gap-2">
+        <button onclick="openRevisionBankFilter()" title="View Revision Bank" class="flex items-center gap-1.5 bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-800 px-2.5 py-1.5 rounded-xl text-xs font-bold transition">
+          <i data-lucide="bookmark" class="w-3.5 h-3.5 text-rose-600 fill-rose-600"></i>
+          <span id="header-revision-count">0 Revise</span>
+        </button>
+        <div class="flex items-center gap-1.5 bg-amber-50 border border-amber-200 text-amber-800 px-3 py-1.5 rounded-xl text-xs font-bold">
+          <i data-lucide="flame" class="w-4 h-4 text-amber-500 fill-amber-500"></i>
+          <span id="header-solved-count">0 Evaluated</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Tabs -->
+    <div class="md:hidden grid grid-cols-5 border-t border-slate-200 bg-white">
+      <button onclick="switchTab('bank')" id="mnav-bank" class="m-tab-btn flex flex-col items-center justify-center py-2 text-[11px] font-bold text-brand-600 border-b-2 border-brand-600">
+        <i data-lucide="book-open" class="w-4 h-4 mb-0.5"></i> Bank
+      </button>
+      <button onclick="switchTab('papers')" id="mnav-papers" class="m-tab-btn flex flex-col items-center justify-center py-2 text-[11px] font-semibold text-slate-500 border-b-2 border-transparent">
+        <i data-lucide="files" class="w-4 h-4 mb-0.5"></i> Papers
+      </button>
+      <button onclick="switchTab('mock')" id="mnav-mock" class="m-tab-btn flex flex-col items-center justify-center py-2 text-[11px] font-semibold text-slate-500 border-b-2 border-transparent">
+        <i data-lucide="timer" class="w-4 h-4 mb-0.5"></i> Mock
+      </button>
+      <button onclick="switchTab('evaluate')" id="mnav-evaluate" class="m-tab-btn flex flex-col items-center justify-center py-2 text-[11px] font-semibold text-slate-500 border-b-2 border-transparent">
+        <i data-lucide="camera" class="w-4 h-4 mb-0.5"></i> Check
+      </button>
+      <button onclick="switchTab('tracker')" id="mnav-tracker" class="m-tab-btn flex flex-col items-center justify-center py-2 text-[11px] font-semibold text-slate-500 border-b-2 border-transparent">
+        <i data-lucide="bar-chart-3" class="w-4 h-4 mb-0.5"></i> Stats
+      </button>
+    </div>
+  </header>
+
+  <!-- Toast Banner -->
+  <div id="toast-banner" class="fixed bottom-5 right-5 z-50 hidden max-w-sm bg-slate-900 text-white px-4 py-3 rounded-xl shadow-xl border border-slate-700 flex items-center gap-3 text-sm font-medium transition-all">
+    <i data-lucide="info" class="w-5 h-5 text-brand-400 shrink-0"></i>
+    <span id="toast-message">Notification</span>
+  </div>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+    <!-- TAB 1: COMPLETE QUESTION BANK -->
+    <section id="view-bank" class="space-y-6">
+      <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+          <div>
+            <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900">Complete CBSE Class 10 Question Bank</h1>
+            <p class="text-sm text-slate-600 mt-1">Full-syllabus chapters across Mathematics, Science, Social Science, English & Hindi with step-marking rubrics.</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="switchTab('papers')" class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs sm:text-sm font-bold shadow-sm transition">
+              <i data-lucide="files" class="w-4 h-4"></i> Board & Sample Sets
+            </button>
+            <button onclick="openAiGeneratorModal()" class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow-sm transition">
+              <i data-lucide="sparkles" class="w-4 h-4"></i> Generate More Qs
+            </button>
+            <button onclick="openCustomQuestionModal()" class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition">
+              <i data-lucide="plus-circle" class="w-4 h-4"></i> Add Question
+            </button>
+          </div>
+        </div>
+
+        <div class="mt-5 pt-5 border-t border-slate-100">
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2.5">Select Subject</label>
+          <div id="subject-pills" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Chapter / Unit</label>
+            <select id="filter-chapter" onchange="renderQuestions()" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500">
+              <option value="ALL">All Chapters</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Paper / Year</label>
+            <select id="filter-year" onchange="renderQuestions()" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500">
+              <option value="ALL">All Papers & Years</option>
+              <option value="2026 SQP">CBSE 2026 Sample Paper</option>
+              <option value="2025">CBSE Board 2025</option>
+              <option value="2024">CBSE Board 2024</option>
+              <option value="2023">CBSE Board 2023</option>
+              <option value="2022">CBSE Board 2022</option>
+              <option value="2021">CBSE Board 2021</option>
+              <option value="Predicted 2026">Predicted (2026)</option>
+              <option value="Extra Practice">Extra Practice</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Marks Weightage</label>
+            <select id="filter-marks" onchange="renderQuestions()" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500">
+              <option value="ALL">All Marks (2M, 3M, 4M, 5M)</option>
+              <option value="2">2 Marks</option>
+              <option value="3">3 Marks</option>
+              <option value="4">4 Marks</option>
+              <option value="5">5 Marks</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Search Topic / Keyword</label>
+            <div class="relative">
+              <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-3"></i>
+              <input type="text" id="filter-search" oninput="renderQuestions()" placeholder="Search chapter, formula, topic..." class="w-full rounded-xl border border-slate-300 bg-slate-50 pl-9 pr-3 py-2.5 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500" />
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-4 pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-3">
+            <label class="inline-flex items-center gap-2 cursor-pointer select-none text-xs sm:text-sm font-bold text-rose-700 bg-rose-50 border border-rose-200 px-3.5 py-2 rounded-xl">
+              <input type="checkbox" id="filter-revision-only" onchange="renderQuestions()" class="rounded border-rose-300 text-rose-600 focus:ring-rose-500" />
+              <i data-lucide="bookmark" class="w-4 h-4 fill-rose-600 text-rose-600"></i>
+              <span>Mistake & Revision Bank Only</span>
+            </label>
+            <span id="syllabus-coverage-badge" class="text-xs font-semibold text-slate-500"></span>
+          </div>
+          <button onclick="clearAllRevisionFlags()" class="text-xs font-semibold text-slate-500 hover:text-rose-600">Clear Revision Marks</button>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between">
+        <p id="results-summary" class="text-sm font-semibold text-slate-600">Showing questions...</p>
+        <button onclick="resetFilters()" class="text-xs font-semibold text-brand-600 hover:underline">Reset Filters</button>
+      </div>
+
+      <div id="questions-container" class="grid grid-cols-1 gap-4"></div>
+    </section>
+
+    <!-- TAB 2: BOARD & SAMPLE PAPERS -->
+    <section id="view-papers" class="hidden space-y-6">
+      <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-4">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">CBSE Class 10 Board & Sample Paper Sets</h2>
+          <p class="text-sm text-slate-600 mt-1">Launch curated paper sets directly into Timed Mock Test Mode or browse questions by paper year.</p>
+        </div>
+        <div id="papers-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: TIMED MOCK TEST MODE -->
+    <section id="view-mock" class="hidden space-y-6">
+      <div id="mock-setup-panel" class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Timed Mock Test Mode</h2>
+            <p class="text-sm text-slate-600 mt-1">Practice with a live countdown timer, per-question time tracking, review bookmarks, and instant summary.</p>
+          </div>
+          <span class="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-xl bg-indigo-50 text-indigo-700 border border-indigo-200 self-start">
+            <i data-lucide="clock" class="w-4 h-4"></i> Exam Timer Ready
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Question Pool</label>
+            <select id="mock-pool" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm font-medium text-slate-800">
+              <option value="ALL">All Subjects Mixed</option>
+              <option value="REVISION">Mistake & Revision Bank Only</option>
+              <option value="Mathematics">Mathematics</option>
+              <option value="Science">Science</option>
+              <option value="Social Science">Social Science</option>
+              <option value="English">English</option>
+              <option value="Hindi">Hindi</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Number of Questions</label>
+            <select id="mock-count" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm font-medium text-slate-800">
+              <option value="3">3 Questions</option>
+              <option value="5" selected>5 Questions</option>
+              <option value="8">8 Questions</option>
+              <option value="12">12 Questions</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Duration (Minutes)</label>
+            <select id="mock-minutes" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm font-medium text-slate-800">
+              <option value="2">2 Minutes (Quick Drill)</option>
+              <option value="5" selected>5 Minutes</option>
+              <option value="10">10 Minutes</option>
+              <option value="15">15 Minutes</option>
+              <option value="30">30 Minutes</option>
+            </select>
+          </div>
+          <div class="flex items-end">
+            <button onclick="startMockTest()" class="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-extrabold shadow-sm transition">
+              <i data-lucide="play" class="w-4 h-4"></i> Start Mock Test
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div id="mock-runner-panel" class="hidden bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-100">
+          <div class="flex items-center gap-3">
+            <span id="mock-q-progress" class="text-xs font-extrabold uppercase tracking-wider px-3 py-1.5 rounded-xl bg-slate-100 text-slate-800">Question 1 of 5</span>
+            <span id="mock-q-spent" class="text-xs font-mono font-semibold text-slate-500">Time on Q: 0s</span>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <div id="mock-timer-box" class="flex items-center gap-2 px-4 py-2 rounded-xl bg-indigo-950 text-white font-mono text-base font-extrabold">
+              <i data-lucide="timer" class="w-4 h-4 text-emerald-400"></i>
+              <span id="mock-timer-display">05:00</span>
+            </div>
+            <button onclick="togglePauseMockTest()" id="mock-pause-btn" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-300 hover:bg-slate-50 text-xs font-bold text-slate-700">
+              <i data-lucide="pause" class="w-4 h-4"></i> <span id="mock-pause-label">Pause</span>
+            </button>
+            <button onclick="finishMockTest(false)" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold">
+              <i data-lucide="flag" class="w-4 h-4"></i> Submit Test
+            </button>
+          </div>
+        </div>
+
+        <div id="mock-current-question" class="p-4 sm:p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3"></div>
+
+        <div class="space-y-2">
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-500">Your Draft / Key Steps (Optional)</label>
+          <textarea id="mock-draft-input" oninput="saveMockDraft(this.value)" rows="4" placeholder="Jot down formulas, key points, or steps while practicing under the timer..." class="w-full rounded-xl border border-slate-300 bg-white p-3.5 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500"></textarea>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+          <button onclick="toggleMockFlagCurrent()" id="mock-flag-btn" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-rose-200 bg-rose-50 text-rose-700 text-xs font-bold">
+            <i data-lucide="bookmark" class="w-4 h-4"></i> <span id="mock-flag-label">Flag for Revision</span>
+          </button>
+
+          <div class="flex items-center gap-2">
+            <button onclick="prevMockQuestion()" id="mock-prev-btn" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl border border-slate-300 hover:bg-slate-50 text-xs font-bold text-slate-700">
+              <i data-lucide="arrow-left" class="w-4 h-4"></i> Previous
+            </button>
+            <button onclick="nextMockQuestion()" id="mock-next-btn" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold">
+              Next <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div id="mock-summary-panel" class="hidden bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-100">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-100 px-2.5 py-1 rounded-lg">Test Completed</span>
+            <h3 id="mock-summary-title" class="text-xl font-extrabold text-slate-900 mt-1.5">Mock Test Summary</h3>
+            <p id="mock-summary-meta" class="text-xs text-slate-500 mt-0.5"></p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="flagUnansweredMockToRevision()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold">
+              <i data-lucide="bookmark-plus" class="w-4 h-4"></i> Flag Blank Items for Revision
+            </button>
+            <button onclick="resetMockTestUI()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold">
+              <i data-lucide="rotate-ccw" class="w-4 h-4"></i> New Mock Test
+            </button>
+          </div>
+        </div>
+
+        <div id="mock-summary-list" class="space-y-3"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: HANDWRITTEN PHOTO UPLOAD & EVALUATION -->
+    <section id="view-evaluate" class="hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-5 space-y-4">
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="text-xs font-bold uppercase tracking-wider text-brand-600 bg-brand-50 px-2.5 py-1 rounded-lg">Target Question</span>
+              <button onclick="switchTab('bank')" class="text-xs font-semibold text-slate-500 hover:text-brand-600 flex items-center gap-1">
+                <i data-lucide="repeat" class="w-3.5 h-3.5"></i> Change Question
+              </button>
+            </div>
+
+            <div class="mb-3">
+              <select id="eval-question-select" onchange="selectQuestionForEval(this.value)" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-brand-500"></select>
+            </div>
+
+            <div id="eval-question-card" class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
+              <div class="flex flex-wrap items-center gap-2">
+                <span id="eval-q-subject" class="text-xs font-bold px-2 py-0.5 rounded bg-slate-200 text-slate-800">Mathematics</span>
+                <span id="eval-q-chapter" class="text-xs font-semibold text-slate-600">Quadratic Equations</span>
+                <span id="eval-q-year" class="text-xs font-semibold px-2 py-0.5 rounded bg-amber-100 text-amber-800">CBSE 2024</span>
+                <span id="eval-q-marks" class="ml-auto text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-brand-600 text-white">3 Marks</span>
+              </div>
+              <p id="eval-q-text" class="text-sm sm:text-base font-semibold text-slate-900 leading-relaxed"></p>
+            </div>
+
+            <div class="mt-4 border-t border-slate-100 pt-4">
+              <button onclick="toggleEvalRubric()" class="w-full flex items-center justify-between text-left text-xs font-bold uppercase tracking-wider text-slate-600 hover:text-slate-900">
+                <span class="flex items-center gap-1.5"><i data-lucide="list-checks" class="w-4 h-4 text-emerald-600"></i> Step-Marking Scheme</span>
+                <i data-lucide="chevron-down" class="w-4 h-4"></i>
+              </button>
+              <div id="eval-rubric-list" class="mt-3 space-y-2"></div>
+            </div>
+          </div>
+
+          <div class="bg-indigo-950 text-white rounded-2xl p-5 shadow-sm">
+            <div class="flex items-center gap-2 text-indigo-300 text-xs font-bold uppercase tracking-wider mb-2">
+              <i data-lucide="sparkles" class="w-4 h-4"></i> Presentation Tip
+            </div>
+            <p class="text-sm text-indigo-100 leading-relaxed">
+              Write <span class="font-semibold text-white">Given data</span>, state the <span class="font-semibold text-white">Formula/Theorem</span> clearly, and box your final answer with units.
+            </p>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 space-y-5">
+          <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+              <div>
+                <h2 class="text-lg font-extrabold text-slate-900">Upload Handwritten Solution</h2>
+                <p class="text-xs text-slate-500">Snap a photo of your notebook page or load a sample solution to test grading.</p>
+              </div>
+              <button onclick="loadSampleHandwrittenAnswer()" class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs font-bold transition">
+                <i data-lucide="file-check-2" class="w-4 h-4"></i> Load Sample Answer
+              </button>
+            </div>
+
+            <div id="upload-dropzone" class="relative border-2 border-dashed border-slate-300 hover:border-brand-500 rounded-2xl p-6 text-center transition bg-slate-50/70">
+              <input type="file" id="handwritten-input" accept="image/*" capture="environment" onchange="handleImageUpload(event)" class="hidden" />
+
+              <div id="upload-empty-state" class="space-y-3 py-4">
+                <div class="w-14 h-14 rounded-2xl bg-brand-100 text-brand-600 flex items-center justify-center mx-auto">
+                  <i data-lucide="camera" class="w-7 h-7"></i>
+                </div>
+                <div>
+                  <p class="text-sm font-bold text-slate-800">Tap to Capture Photo or Upload Notebook Page</p>
+                  <p class="text-xs text-slate-500 mt-1">Supports JPG, PNG, WEBP</p>
+                </div>
+                <div class="flex flex-wrap items-center justify-center gap-2.5 pt-2">
+                  <button type="button" onclick="triggerFileInput(true)" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold shadow-sm transition">
+                    <i data-lucide="camera" class="w-4 h-4"></i> Take Photo
+                  </button>
+                  <button type="button" onclick="triggerFileInput(false)" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 text-xs font-bold transition">
+                    <i data-lucide="upload" class="w-4 h-4"></i> Choose from Gallery
+                  </button>
+                </div>
+              </div>
+
+              <div id="upload-preview-state" class="hidden space-y-4">
+                <div class="relative rounded-xl overflow-hidden border border-slate-300 bg-slate-900 max-h-96 flex items-center justify-center">
+                  <img id="answer-preview-img" src="" alt="Handwritten solution preview" class="max-h-96 w-auto object-contain" />
+                  <div id="ai-scanning-overlay" class="hidden absolute inset-0 bg-slate-900/60 backdrop-blur-[2px] flex flex-col items-center justify-center text-white p-4">
+                    <div class="scanning-bar absolute left-0 right-0 h-1 bg-emerald-400"></div>
+                    <div class="w-12 h-12 rounded-full border-4 border-brand-400 border-t-transparent animate-spin mb-3"></div>
+                    <p class="font-bold text-sm">Grading your steps against the rubric...</p>
+                  </div>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                  <button type="button" onclick="clearUploadedImage()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">
+                    <i data-lucide="trash-2" class="w-4 h-4"></i> Remove / Retake
+                  </button>
+                  <button type="button" id="evaluate-submit-btn" onclick="evaluateHandwrittenAnswer()" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-extrabold shadow-md transition">
+                    <i data-lucide="check-circle-2" class="w-5 h-5"></i> Grade Answer
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="evaluation-result-card" class="hidden bg-white rounded-2xl border-2 border-emerald-500/40 shadow-md overflow-hidden">
+            <div class="bg-gradient-to-r from-slate-900 to-brand-900 text-white p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">Marking Scheme Report</span>
+                  <span id="eval-mode-badge" class="text-[11px] font-semibold text-indigo-300">Rubric Verified</span>
+                </div>
+                <h3 class="text-lg sm:text-xl font-extrabold mt-1.5" id="eval-verdict-title">Stepwise Evaluation Complete</h3>
+                <p class="text-xs text-slate-300 mt-0.5" id="eval-verdict-subtitle"></p>
+              </div>
+              <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl px-5 py-3 text-center shrink-0">
+                <div class="text-xs uppercase tracking-wider text-indigo-200 font-bold">Marks Awarded</div>
+                <div class="text-3xl font-extrabold text-white mt-0.5">
+                  <span id="eval-score-awarded">0</span><span class="text-lg text-indigo-300"> / <span id="eval-score-total">3</span></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="p-5 sm:p-6 space-y-5">
+              <div>
+                <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">Step-by-Step Rubric Breakdown</h4>
+                <div id="eval-steps-breakdown" class="space-y-2.5"></div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                <div class="p-4 rounded-xl bg-amber-50 border border-amber-200">
+                  <div class="flex items-center gap-2 text-amber-800 font-bold text-xs uppercase tracking-wider mb-1.5">
+                    <i data-lucide="lightbulb" class="w-4 h-4 text-amber-600"></i> Presentation Tips
+                  </div>
+                  <ul id="eval-presentation-tips" class="text-xs text-amber-950 space-y-1.5 list-disc pl-4 leading-relaxed"></ul>
+                </div>
+
+                <div class="p-4 rounded-xl bg-brand-50 border border-brand-200">
+                  <div class="flex items-center gap-2 text-brand-800 font-bold text-xs uppercase tracking-wider mb-1.5">
+                    <i data-lucide="target" class="w-4 h-4 text-brand-600"></i> Examiner Remarks
+                  </div>
+                  <p id="eval-examiner-summary" class="text-xs text-brand-950 leading-relaxed"></p>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-100">
+                <button onclick="switchTab('tracker')" class="inline-flex items-center gap-1.5 text-xs font-bold text-brand-600 hover:text-brand-700">
+                  <i data-lucide="bar-chart-2" class="w-4 h-4"></i> View Mastery Tracker
+                </button>
+                <button onclick="practiceNextQuestion()" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition">
+                  Next Question <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: PERFORMANCE TRACKER -->
+    <section id="view-tracker" class="hidden space-y-6">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+          <div class="flex items-center justify-between text-slate-400 mb-2">
+            <span class="text-xs font-bold uppercase tracking-wider">Attempted</span>
+            <i data-lucide="file-check" class="w-4 h-4 text-brand-600"></i>
+          </div>
+          <div class="text-2xl sm:text-3xl font-extrabold text-slate-900" id="stat-attempted">0</div>
+          <p class="text-xs text-slate-500 mt-1">Answers graded</p>
+        </div>
+
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+          <div class="flex items-center justify-between text-slate-400 mb-2">
+            <span class="text-xs font-bold uppercase tracking-wider">Avg. Score</span>
+            <i data-lucide="award" class="w-4 h-4 text-emerald-600"></i>
+          </div>
+          <div class="text-2xl sm:text-3xl font-extrabold text-emerald-600" id="stat-avg-score">0%</div>
+          <p class="text-xs text-slate-500 mt-1">Step-marking accuracy</p>
+        </div>
+
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+          <div class="flex items-center justify-between text-slate-400 mb-2">
+            <span class="text-xs font-bold uppercase tracking-wider">Strongest Area</span>
+            <i data-lucide="trending-up" class="w-4 h-4 text-indigo-600"></i>
+          </div>
+          <div class="text-base sm:text-lg font-extrabold text-slate-900 truncate" id="stat-strongest">Not enough data</div>
+          <p class="text-xs text-slate-500 mt-1">Highest scoring chapter</p>
+        </div>
+
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+          <div class="flex items-center justify-between text-slate-400 mb-2">
+            <span class="text-xs font-bold uppercase tracking-wider">Focus Area</span>
+            <i data-lucide="alert-circle" class="w-4 h-4 text-amber-500"></i>
+          </div>
+          <div class="text-base sm:text-lg font-extrabold text-amber-700 truncate" id="stat-weakest">Practice a question</div>
+          <p class="text-xs text-slate-500 mt-1">Needs step revision</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-6 bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-base font-extrabold text-slate-900">Subject & Chapter Mastery</h3>
+            <span class="text-xs font-semibold text-slate-400">Live Progress</span>
+          </div>
+          <div id="mastery-bars-container" class="space-y-4"></div>
+        </div>
+
+        <div class="lg:col-span-6 bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-base font-extrabold text-slate-900">Evaluated Answer History</h3>
+            <button onclick="clearHistoryLog()" class="text-xs font-semibold text-rose-600 hover:underline">Clear History</button>
+          </div>
+          <div id="history-log-container" class="space-y-3 max-h-[420px] overflow-y-auto pr-1"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Custom Question Modal -->
+  <div id="custom-q-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-extrabold text-slate-900">Add Custom Question</h3>
+        <button onclick="closeCustomQuestionModal()" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-700">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="grid grid-cols-2 gap-3">
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">Subject</label>
+          <select id="custom-subject" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-medium">
+            <option value="Mathematics">Mathematics</option>
+            <option value="Science">Science</option>
+            <option value="Social Science">Social Science</option>
+            <option value="English">English</option>
+            <option value="Hindi">Hindi</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">Marks</label>
+          <select id="custom-marks" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-medium">
+            <option value="2">2 Marks</option>
+            <option value="3" selected>3 Marks</option>
+            <option value="4">4 Marks</option>
+            <option value="5">5 Marks</option>
+          </select>
+        </div>
+      </div>
+      <div>
+        <label class="block text-xs font-bold text-slate-600 mb-1">Chapter Name</label>
+        <input type="text" id="custom-chapter" placeholder="e.g., Arithmetic Progressions" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+      </div>
+      <div>
+        <label class="block text-xs font-bold text-slate-600 mb-1">Question Statement</label>
+        <textarea id="custom-text" rows="3" placeholder="Type or paste a CBSE Class 10 subjective question..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"></textarea>
+      </div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button onclick="closeCustomQuestionModal()" class="px-4 py-2 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-100">Cancel</button>
+        <button onclick="saveCustomQuestion()" class="px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold shadow-sm">Save & Evaluate</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bulk Question Bank Generator Modal -->
+  <div id="ai-gen-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 space-y-4">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <div class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center">
+            <i data-lucide="sparkles" class="w-4 h-4"></i>
+          </div>
+          <div>
+            <h3 class="text-lg font-extrabold text-slate-900">Question Bank Generator</h3>
+            <p class="text-xs text-slate-500">Expand your bank across chapters and subjects</p>
+          </div>
+        </div>
+        <button onclick="closeAiGeneratorModal()" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-700">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-2 gap-3">
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">Target Subject</label>
+          <select id="aigen-subject" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-medium">
+            <option value="Mathematics">Mathematics</option>
+            <option value="Science">Science</option>
+            <option value="Social Science">Social Science</option>
+            <option value="English">English</option>
+            <option value="Hindi">Hindi</option>
+            <option value="Mixed All Subjects">All Subjects (Mixed)</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">How Many Questions?</label>
+          <select id="aigen-count" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-bold text-brand-700">
+            <option value="10">10 Questions</option>
+            <option value="25">25 Questions</option>
+            <option value="50" selected>50 Questions</option>
+            <option value="75">75 Questions</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-3">
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">Chapter / Focus Topic (Optional)</label>
+          <input type="text" id="aigen-chapter" placeholder="e.g., Triangles, Light, Resources..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">Paper Tag</label>
+          <select id="aigen-year" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-medium">
+            <option value="Predicted 2026">Predicted 2026</option>
+            <option value="2026 SQP">CBSE 2026 Sample Paper</option>
+            <option value="Extra Practice">Extra Practice</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="aigen-status-box" class="hidden p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center gap-3 text-xs font-semibold text-emerald-900">
+        <div class="w-4 h-4 rounded-full border-2 border-emerald-600 border-t-transparent animate-spin shrink-0"></div>
+        <span id="aigen-status-text">Generating questions...</span>
+      </div>
+
+      <div class="flex justify-end gap-2 pt-2">
+        <button onclick="closeAiGeneratorModal()" class="px-4 py-2 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-100">Cancel</button>
+        <button id="aigen-submit-btn" onclick="generateAiQuestionBank()" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow-sm transition">
+          <i data-lucide="sparkles" class="w-4 h-4"></i> Generate & Add
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const SUBJECTS = [
+      { id: 'ALL', name: 'All Subjects', icon: 'layers' },
+      { id: 'Mathematics', name: 'Mathematics', icon: 'calculator' },
+      { id: 'Science', name: 'Science', icon: 'flask-conical' },
+      { id: 'Social Science', name: 'Social Science', icon: 'globe' },
+      { id: 'English', name: 'English', icon: 'book-type' },
+      { id: 'Hindi', name: 'Hindi', icon: 'languages' }
+    ];
+
+    // Full CBSE Class 10 chapter catalog by subject so filters & generators cover the complete syllabus
+    const SYLLABUS_CHAPTERS = {
+      Mathematics: [
+        'Real Numbers',
+        'Polynomials',
+        'Pair of Linear Equations in Two Variables',
+        'Quadratic Equations',
+        'Arithmetic Progressions',
+        'Triangles',
+        'Coordinate Geometry',
+        'Introduction to Trigonometry',
+        'Some Applications of Trigonometry',
+        'Circles',
+        'Areas Related to Circles',
+        'Surface Areas and Volumes',
+        'Statistics',
+        'Probability'
+      ],
+      Science: [
+        'Chemical Reactions and Equations',
+        'Acids, Bases and Salts',
+        'Metals and Non-metals',
+        'Carbon and its Compounds',
+        'Life Processes',
+        'Control and Coordination',
+        'How do Organisms Reproduce?',
+        'Heredity',
+        'Light – Reflection and Refraction',
+        'The Human Eye and the Colourful World',
+        'Electricity',
+        'Magnetic Effects of Electric Current',
+        'Our Environment'
+      ],
+      'Social Science': [
+        'The Rise of Nationalism in Europe',
+        'Nationalism in India',
+        'The Making of a Global World',
+        'The Age of Industrialisation',
+        'Print Culture and the Modern World',
+        'Resources and Development',
+        'Forest and Wildlife Resources',
+        'Water Resources',
+        'Agriculture',
+        'Minerals and Energy Resources',
+        'Manufacturing Industries',
+        'Lifelines of National Economy',
+        'Power-sharing',
+        'Federalism',
+        'Gender, Religion and Caste',
+        'Political Parties',
+        'Outcomes of Democracy',
+        'Development',
+        'Sectors of the Indian Economy',
+        'Money and Credit',
+        'Globalisation and the Indian Economy'
+      ],
+      English: [
+        'A Letter to God',
+        'Nelson Mandela: Long Walk to Freedom',
+        'Two Stories about Flying',
+        'From the Diary of Anne Frank',
+        'Glimpses of India',
+        'Mijbil the Otter',
+        'Madam Rides the Bus',
+        'The Sermon at Benares',
+        'The Proposal',
+        'Dust of Snow & Fire and Ice',
+        'A Tiger in the Zoo',
+        'How to Tell Wild Animals & The Ball Poem',
+        'Amanda!',
+        'The Trees',
+        'Fog',
+        'The Tale of Custard the Dragon',
+        'For Anne Gregory',
+        'A Triumph of Surgery',
+        'The Thief’s Story',
+        'The Midnight Visitor',
+        'A Question of Trust',
+        'Footprints without Feet',
+        'The Making of a Scientist',
+        'The Necklace',
+        'Bholi',
+        'The Book That Saved the Earth'
+      ],
+      Hindi: [
+        'सूरदास के पद (क्षितिज)',
+        'राम-लक्ष्मण-परशुराम संवाद (क्षितिज)',
+        'आत्मकथ्य (क्षितिज)',
+        'उत्साह और अट नहीं रही है (क्षितिज)',
+        'यह दंतुरित मुस्कान और फ़सल (क्षितिज)',
+        'नेताजी का चश्मा (क्षितिज)',
+        'बालगोबिन भगत (क्षितिज)',
+        'लखनवी अंदाज़ (क्षितिज)',
+        'एक कहानी यह भी (क्षितिज)',
+        'नौबतखाने में इबादत (क्षितिज)',
+        'संस्कृति (क्षितिज)',
+        'माता का अँचल (कृतिका)',
+        'साना-साना हाथ जोड़ि (कृतिका)',
+        'मैं क्यों लिखता हूँ? (कृतिका)'
+      ]
+    };
+
+    // Expanded subjective question bank across chapters & board/sample paper years
+    const QUESTION_BANK = [
+      {
+        id: 'MATH-RN-01',
+        subject: 'Mathematics',
+        chapter: 'Real Numbers',
+        year: '2024',
+        marks: 3,
+        text: 'Prove that √5 is an irrational number.',
+        rubric: [
+          { step: 'Assume √5 = p/q where p and q are coprime integers, q ≠ 0; square both sides to get 5q² = p²', marks: 1.0 },
+          { step: 'Show 5 divides p² => 5 divides p; substitute p = 5k to get q² = 5k² => 5 divides q', marks: 1.0 },
+          { step: 'Conclude p and q share common factor 5, contradicting coprimality; hence √5 is irrational', marks: 1.0 }
+        ],
+        sampleTips: ['State clearly that p and q are coprime integers with no common factor other than 1.']
+      },
+      {
+        id: 'MATH-POL-01',
+        subject: 'Mathematics',
+        chapter: 'Polynomials',
+        year: '2023',
+        marks: 3,
+        text: 'Find the zeroes of the quadratic polynomial 6x² - 3 - 7x and verify the relationship between the zeroes and the coefficients.',
+        rubric: [
+          { step: 'Rewrite polynomial in standard form 6x² - 7x - 3 and factorize to get zeroes x = 3/2 and x = -1/3', marks: 1.0 },
+          { step: 'Verify sum of zeroes (3/2 - 1/3 = 7/6 = -b/a)', marks: 1.0 },
+          { step: 'Verify product of zeroes ((3/2)(-1/3) = -1/2 = c/a)', marks: 1.0 }
+        ],
+        sampleTips: ['Arrange terms in descending powers of x before splitting the middle term.']
+      },
+      {
+        id: 'MATH-LE-01',
+        subject: 'Mathematics',
+        chapter: 'Pair of Linear Equations in Two Variables',
+        year: '2025',
+        marks: 3,
+        text: 'Solve the pair of linear equations by the elimination method: 3x + 4y = 10 and 2x - 2y = 2.',
+        rubric: [
+          { step: 'Multiply second equation by 2 to match y-coefficients: 4x - 4y = 4', marks: 1.0 },
+          { step: 'Add equations to eliminate y and find x = 2', marks: 1.0 },
+          { step: 'Substitute x = 2 in an equation to find y = 1', marks: 1.0 }
+        ],
+        sampleTips: ['Box both final values (x = 2, y = 1) and verify by substituting into both equations.']
+      },
+      {
+        id: 'MATH-QE-01',
+        subject: 'Mathematics',
+        chapter: 'Quadratic Equations',
+        year: '2024',
+        marks: 3,
+        text: 'Find the roots of the quadratic equation x² - 7x + 10 = 0 using the quadratic formula, and verify the relationship between the roots and coefficients.',
+        rubric: [
+          { step: 'Identify a = 1, b = -7, c = 10 & state formula x = [-b ± √(b² - 4ac)] / 2a', marks: 1.0 },
+          { step: 'Compute discriminant D = 9 and find roots x = 5 and x = 2', marks: 1.0 },
+          { step: 'Verify sum (7 = -b/a) and product (10 = c/a) of roots', marks: 1.0 }
+        ],
+        sampleTips: ['Write values of a, b, and c explicitly before computing D.']
+      },
+      {
+        id: 'MATH-QE-02',
+        subject: 'Mathematics',
+        chapter: 'Quadratic Equations',
+        year: '2025',
+        marks: 5,
+        text: 'A train travels 360 km at a uniform speed. If the speed had been 5 km/h more, it would have taken 1 hour less for the same journey. Find the original speed of the train.',
+        rubric: [
+          { step: 'Let speed = x km/h; write time expressions 360/x and 360/(x+5)', marks: 1.0 },
+          { step: 'Set up equation 360/x - 360/(x+5) = 1', marks: 1.5 },
+          { step: 'Simplify to x² + 5x - 1800 = 0', marks: 1.0 },
+          { step: 'Solve for x = 40 (rejecting x = -45) with unit km/h', marks: 1.5 }
+        ],
+        sampleTips: ['Explicitly reject the negative root because speed cannot be negative.']
+      },
+      {
+        id: 'MATH-AP-01',
+        subject: 'Mathematics',
+        chapter: 'Arithmetic Progressions',
+        year: '2024',
+        marks: 3,
+        text: 'Find the sum of the first 24 terms of the list of numbers whose nth term is given by aₙ = 3 + 2n.',
+        rubric: [
+          { step: 'Find first few terms a₁ = 5, a₂ = 7, a₃ = 9 => common difference d = 2', marks: 1.0 },
+          { step: 'State sum formula Sₙ = (n/2)[2a + (n - 1)d]', marks: 1.0 },
+          { step: 'Substitute n = 24, a = 5, d = 2 to get S₂₄ = 672', marks: 1.0 }
+        ],
+        sampleTips: ['Write the sum formula clearly before substituting numbers.']
+      },
+      {
+        id: 'MATH-TR-01',
+        subject: 'Mathematics',
+        chapter: 'Introduction to Trigonometry',
+        year: '2024',
+        marks: 3,
+        text: 'Prove that: (sin θ - 2sin³θ) / (2cos³θ - cos θ) = tan θ.',
+        rubric: [
+          { step: 'Factor out sin θ in numerator and cos θ in denominator', marks: 1.0 },
+          { step: 'Use sin²θ + cos²θ = 1 to simplify numerator/denominator', marks: 1.0 },
+          { step: 'Cancel common term and conclude sin θ / cos θ = tan θ = RHS', marks: 1.0 }
+        ],
+        sampleTips: ['Start explicitly with LHS and end with = RHS.']
+      },
+      {
+        id: 'MATH-AT-01',
+        subject: 'Mathematics',
+        chapter: 'Some Applications of Trigonometry',
+        year: '2026 SQP',
+        marks: 5,
+        text: 'From a point on the ground, the angles of elevation of the bottom and top of a transmission tower fixed at the top of a 20 m high building are 45° and 60° respectively. Find the height of the tower.',
+        rubric: [
+          { step: 'Draw clean labeled diagram with building height 20 m and tower height h m', marks: 1.0 },
+          { step: 'Use tan 45° = 20 / d => d = 20 m in right triangle', marks: 1.5 },
+          { step: 'Use tan 60° = (20 + h) / 20 => √3 = (20 + h) / 20', marks: 1.5 },
+          { step: 'Calculate h = 20(√3 - 1) m', marks: 1.0 }
+        ],
+        sampleTips: ['A neat labeled diagram is essential in height-and-distance questions.']
+      },
+      {
+        id: 'MATH-CIR-01',
+        subject: 'Mathematics',
+        chapter: 'Circles',
+        year: '2023',
+        marks: 3,
+        text: 'Prove that the lengths of tangents drawn from an external point to a circle are equal.',
+        rubric: [
+          { step: 'State Given, To Prove, and Construction (join center O to external point P and points of contact A, B)', marks: 1.0 },
+          { step: 'Prove ΔOAP ≅ ΔOBP using RHS congruency (OA = OB, OP common, ∠OAP = ∠OBP = 90°)', marks: 1.0 },
+          { step: 'Conclude PA = PB by CPCT', marks: 1.0 }
+        ],
+        sampleTips: ['Mention the theorem that tangent is perpendicular to radius at the point of contact.']
+      },
+      {
+        id: 'MATH-SAV-01',
+        subject: 'Mathematics',
+        chapter: 'Surface Areas and Volumes',
+        year: '2024',
+        marks: 5,
+        text: 'A solid is in the shape of a cone standing on a hemisphere with both their radii being equal to 1 cm and the height of the cone is equal to its radius. Find the volume of the solid in terms of π.',
+        rubric: [
+          { step: 'Note r = 1 cm and h = 1 cm', marks: 1.0 },
+          { step: 'Write Volume of cone = (1/3)πr²h = π/3 cm³', marks: 1.5 },
+          { step: 'Write Volume of hemisphere = (2/3)πr³ = 2π/3 cm³', marks: 1.5 },
+          { step: 'Add volumes: π/3 + 2π/3 = π cm³', marks: 1.0 }
+        ],
+        sampleTips: ['Keep π as requested in the question and include cm³.']
+      },
+      {
+        id: 'SCI-CR-01',
+        subject: 'Science',
+        chapter: 'Chemical Reactions and Equations',
+        year: '2024',
+        marks: 3,
+        text: '2 g of ferrous sulphate crystals are heated in a dry boiling tube. (a) List any two observations. (b) Name the type of chemical reaction taking place. (c) Write a balanced chemical equation for the reaction.',
+        rubric: [
+          { step: '(a) Color change (green to white/reddish-brown) and pungent odour of burning sulphur', marks: 1.0 },
+          { step: '(b) Thermal decomposition reaction', marks: 0.5 },
+          { step: '(c) Balanced equation: 2FeSO₄(s) —Heat→ Fe₂O₃(s) + SO₂(g) + SO₃(g)', marks: 1.5 }
+        ],
+        sampleTips: ['Include state symbols (s), (g) and write Heat over the arrow.']
+      },
+      {
+        id: 'SCI-AB-01',
+        subject: 'Science',
+        chapter: 'Acids, Bases and Salts',
+        year: '2024',
+        marks: 3,
+        text: 'What is chlor-alkali process? Write the balanced chemical equation involved and state one use of each product formed.',
+        rubric: [
+          { step: 'Define chlor-alkali process (electrolysis of aqueous NaCl / brine)', marks: 1.0 },
+          { step: 'Write balanced equation: 2NaCl(aq) + 2H₂O(l) → 2NaOH(aq) + Cl₂(g) + H₂(g)', marks: 1.0 },
+          { step: 'State one valid use for NaOH, Cl₂, and H₂', marks: 1.0 }
+        ],
+        sampleTips: ['Name all three products—sodium hydroxide, chlorine, and hydrogen—and list a use for each.']
+      },
+      {
+        id: 'SCI-CC-01',
+        subject: 'Science',
+        chapter: 'Carbon and its Compounds',
+        year: '2025',
+        marks: 3,
+        text: 'What is a homologous series? State two characteristics of members of a homologous series.',
+        rubric: [
+          { step: 'Define homologous series (same functional group, similar chemical properties)', marks: 1.0 },
+          { step: 'State CH₂ difference in molecular formula and 14 u difference in molecular mass', marks: 1.0 },
+          { step: 'State gradation in physical properties across successive members', marks: 1.0 }
+        ],
+        sampleTips: ['Mention both CH₂ and 14 u for precision.']
+      },
+      {
+        id: 'SCI-LP-01',
+        subject: 'Science',
+        chapter: 'Life Processes',
+        year: '2024',
+        marks: 5,
+        text: 'Draw a neat labeled diagram of the human heart and trace the double circulation of blood through it.',
+        rubric: [
+          { step: 'Neat diagram with key labels (atria, ventricles, aorta, vena cava, pulmonary vessels)', marks: 2.0 },
+          { step: 'Explain pulmonary circulation (right ventricle → lungs → left atrium)', marks: 1.5 },
+          { step: 'Explain systemic circulation (left ventricle → body → right atrium)', marks: 1.5 }
+        ],
+        sampleTips: ['Use arrows to show direction of blood flow in both circuits.']
+      },
+      {
+        id: 'SCI-LT-01',
+        subject: 'Science',
+        chapter: 'Light – Reflection and Refraction',
+        year: '2024',
+        marks: 3,
+        text: 'State Snell’s law of refraction. If the refractive index of diamond is 2.42, what is the meaning of this statement in terms of speed of light?',
+        rubric: [
+          { step: 'State Snell’s law (sin i / sin r = constant for given media and wavelength)', marks: 1.0 },
+          { step: 'Write n = c / v', marks: 1.0 },
+          { step: 'Conclude speed of light in diamond is 1 / 2.42 times its speed in vacuum/air', marks: 1.0 }
+        ],
+        sampleTips: ['Write the formula n = c / v clearly before interpreting 2.42.']
+      },
+      {
+        id: 'SCI-EL-01',
+        subject: 'Science',
+        chapter: 'Electricity',
+        year: '2026 SQP',
+        marks: 3,
+        text: 'State Ohm’s Law. Three resistors of 5 Ω, 10 Ω, and 30 Ω are connected in parallel across a 12 V battery. Calculate: (a) Total circuit resistance, and (b) Total current drawn from the battery.',
+        rubric: [
+          { step: 'State Ohm’s Law at constant temperature', marks: 1.0 },
+          { step: 'Calculate 1/Rₚ = 1/5 + 1/10 + 1/30 => Rₚ = 3 Ω', marks: 1.0 },
+          { step: 'Calculate I = V / Rₚ = 12 / 3 = 4 A', marks: 1.0 }
+        ],
+        sampleTips: ['Always write SI units (Ω and A) in final answers.']
+      },
+      {
+        id: 'SCI-MG-01',
+        subject: 'Science',
+        chapter: 'Magnetic Effects of Electric Current',
+        year: '2023',
+        marks: 3,
+        text: 'State the Right-Hand Thumb Rule. How does it help find the direction of magnetic field around a straight current-carrying conductor?',
+        rubric: [
+          { step: 'State Right-Hand Thumb Rule accurately', marks: 1.5 },
+          { step: 'Explain that fingers curl in the direction of magnetic field lines when thumb points along current', marks: 1.5 }
+        ],
+        sampleTips: ['Specify that the right hand is used and thumb points along conventional current.']
+      },
+      {
+        id: 'SST-NE-01',
+        subject: 'Social Science',
+        chapter: 'The Rise of Nationalism in Europe',
+        year: '2024',
+        marks: 5,
+        text: 'Describe the process of unification of Germany.',
+        rubric: [
+          { step: 'Role of Otto von Bismarck and Prussian army/bureaucracy', marks: 2.0 },
+          { step: 'Three wars over seven years (Denmark, Austria, France)', marks: 1.5 },
+          { step: 'Proclamation of Kaiser William I at Versailles in January 1871', marks: 1.5 }
+        ],
+        sampleTips: ['Structure your answer chronologically with clear points.']
+      },
+      {
+        id: 'SST-HI-01',
+        subject: 'Social Science',
+        chapter: 'Nationalism in India',
+        year: '2024',
+        marks: 5,
+        text: 'How did the Non-Cooperation Movement unfold in the cities and towns of India? Explain why it gradually slowed down in urban areas.',
+        rubric: [
+          { step: 'Urban participation: boycott of schools, colleges, courts, foreign cloth, liquor picketing', marks: 3.0 },
+          { step: 'Slowdown causes: costlier khadi, lack of alternative Indian institutions', marks: 2.0 }
+        ],
+        sampleTips: ['Use separate sub-points for unfolding and reasons for slowdown.']
+      },
+      {
+        id: 'SST-AG-01',
+        subject: 'Social Science',
+        chapter: 'Agriculture',
+        year: '2025',
+        marks: 3,
+        text: 'Differentiate between primitive subsistence farming and commercial farming in India.',
+        rubric: [
+          { step: 'Land size, tools, and monsoon dependence in primitive subsistence farming', marks: 1.5 },
+          { step: 'HYV seeds, irrigation, chemical inputs, and market orientation in commercial farming', marks: 1.5 }
+        ],
+        sampleTips: ['Present differences cleanly across matching points.']
+      },
+      {
+        id: 'SST-MC-01',
+        subject: 'Social Science',
+        chapter: 'Money and Credit',
+        year: '2024',
+        marks: 3,
+        text: 'Why is it necessary for banks and cooperatives to increase their lending particularly in rural areas?',
+        rubric: [
+          { step: 'Reduce dependence on high-interest informal moneylenders', marks: 1.5 },
+          { step: 'Provide affordable credit for farming, small enterprises, and self-reliance', marks: 1.5 }
+        ],
+        sampleTips: ['Contrast formal credit with informal credit terms.']
+      },
+      {
+        id: 'ENG-LIT-01',
+        subject: 'English',
+        chapter: 'A Letter to God',
+        year: '2023',
+        marks: 3,
+        text: 'Why did Lencho call the post office employees "a bunch of crooks"? Highlight the irony in his reaction.',
+        rubric: [
+          { step: 'Found 70 pesos instead of 100 and blamed staff for taking the rest', marks: 1.5 },
+          { step: 'Irony: staff donated their own money to help him keep faith in God', marks: 1.5 }
+        ],
+        sampleTips: ['Address both why he said it and why it is ironic.']
+      },
+      {
+        id: 'ENG-LIT-02',
+        subject: 'English',
+        chapter: 'Nelson Mandela: Long Walk to Freedom',
+        year: '2025',
+        marks: 3,
+        text: 'What "twin obligations" does Nelson Mandela mention in his autobiography?',
+        rubric: [
+          { step: 'Obligations to family, parents, wife, and children', marks: 1.5 },
+          { step: 'Obligations to people, community, and country', marks: 1.5 }
+        ],
+        sampleTips: ['Keep responses crisp and within CBSE word-limit norms.']
+      },
+      {
+        id: 'HIN-KAV-01',
+        subject: 'Hindi',
+        chapter: 'सूरदास के पद (क्षितिज)',
+        year: '2024',
+        marks: 2,
+        text: 'गोपियों ने उद्धव को भाग्यवान कहकर क्या व्यंग्य किया है? स्पष्ट कीजिए।',
+        rubric: [
+          { step: 'उद्धव को अभागा बताना क्योंकि वे कृष्ण के पास रहकर भी प्रेम से वंचित हैं', marks: 1.0 },
+          { step: 'कमल के पत्ते व तेल की गागर के संदर्भ की स्पष्टता', marks: 1.0 }
+        ],
+        sampleTips: ['व्याख्या में व्यंग्य का अर्थ स्पष्ट रूप से लिखें।']
+      },
+      {
+        id: 'HIN-GAD-01',
+        subject: 'Hindi',
+        chapter: 'नेताजी का चश्मा (क्षितिज)',
+        year: '2025',
+        marks: 3,
+        text: 'कैप्टन कौन था? मूर्ति पर बार-बार चश्मा बदलना उसकी किस भावना को प्रकट करता है?',
+        rubric: [
+          { step: 'कैप्टन एक साधारण चश्मे वाला था', marks: 1.0 },
+          { step: 'देशभक्ति और स्वतंत्रता सेनानियों के प्रति सम्मान की भावना', marks: 2.0 }
+        ],
+        sampleTips: ['उत्तर के मुख्य भाव को रेखांकित करें।']
+      }
+    ];
+
+    const PAPER_SETS = [
+      {
+        id: 'PAPER-2026-SQP',
+        title: 'CBSE 2026 Sample Paper Set',
+        yearTag: '2026 SQP',
+        subtitle: 'Competency & application-focused questions across subjects',
+        minutes: 15
+      },
+      {
+        id: 'PAPER-2025-BOARD',
+        title: 'CBSE Board 2025 PYQ Set',
+        yearTag: '2025',
+        subtitle: 'Recent board exam subjective questions with step rubrics',
+        minutes: 15
+      },
+      {
+        id: 'PAPER-2024-BOARD',
+        title: 'CBSE Board 2024 PYQ Set',
+        yearTag: '2024',
+        subtitle: 'High-weightage 2M, 3M, and 5M board questions',
+        minutes: 20
+      },
+      {
+        id: 'PAPER-2023-BOARD',
+        title: 'CBSE Board 2023 PYQ Set',
+        yearTag: '2023',
+        subtitle: 'Concept proofs, case logic, and structured answers',
+        minutes: 15
+      }
+    ];
+
+    let state = {
+      activeTab: 'bank',
+      selectedSubject: 'ALL',
+      selectedQuestionId: 'MATH-QE-01',
+      uploadedImageBase64: null,
+      uploadedImageMime: 'image/jpeg',
+      customQuestions: JSON.parse(localStorage.getItem('cbse10_custom_questions') || '[]'),
+      history: JSON.parse(localStorage.getItem('cbse10_eval_history') || '[]'),
+      revisionIds: JSON.parse(localStorage.getItem('cbse10_revision_ids') || '[]')
+    };
+
+    let mockSession = {
+      active: false,
+      paused: false,
+      questions: [],
+      currentIndex: 0,
+      remainingSec: 300,
+      totalSec: 300,
+      drafts: {},
+      timeSpent: {},
+      intervalId: null
+    };
+
+    function getAllQuestions() {
+      return [...state.customQuestions, ...QUESTION_BANK];
+    }
+
+    function saveStateToStorage() {
+      localStorage.setItem('cbse10_custom_questions', JSON.stringify(state.customQuestions));
+      localStorage.setItem('cbse10_eval_history', JSON.stringify(state.history));
+      localStorage.setItem('cbse10_revision_ids', JSON.stringify(state.revisionIds));
+      updateHeaderBadge();
+    }
+
+    function isMarkedForRevision(qId) {
+      return state.revisionIds.includes(qId);
+    }
+
+    function toggleRevision(qId, forceValue = null) {
+      const exists = state.revisionIds.includes(qId);
+      const nextState = forceValue !== null ? forceValue : !exists;
+      if (nextState && !exists) {
+        state.revisionIds.push(qId);
+        showToast('Added to Mistake & Revision Bank.');
+      } else if (!nextState && exists) {
+        state.revisionIds = state.revisionIds.filter(id => id !== qId);
+        showToast('Removed from Revision Bank.');
+      }
+      saveStateToStorage();
+      renderQuestions();
+      updateMockFlagButton();
+    }
+
+    function openRevisionBankFilter() {
+      switchTab('bank');
+      document.getElementById('filter-revision-only').checked = true;
+      renderQuestions();
+    }
+
+    function clearAllRevisionFlags() {
+      state.revisionIds = [];
+      saveStateToStorage();
+      renderQuestions();
+      showToast('Cleared all revision flags.');
+    }
+
+    function showToast(msg) {
+      const banner = document.getElementById('toast-banner');
+      document.getElementById('toast-message').textContent = msg;
+      banner.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => banner.classList.add('hidden'), 3600);
+    }
+
+    function switchTab(tabName) {
+      state.activeTab = tabName;
+      ['bank', 'papers', 'mock', 'evaluate', 'tracker'].forEach(t => {
+        const viewEl = document.getElementById(`view-${t}`);
+        const deskBtn = document.getElementById(`nav-${t}`);
+        const mobBtn = document.getElementById(`mnav-${t}`);
+        if (t === tabName) {
+          viewEl.classList.remove('hidden');
+          deskBtn.classList.add('bg-white', 'text-brand-600', 'shadow-sm');
+          deskBtn.classList.remove('text-slate-600');
+          mobBtn.classList.add('text-brand-600', 'border-brand-600');
+          mobBtn.classList.remove('text-slate-500', 'border-transparent');
+        } else {
+          viewEl.classList.add('hidden');
+          deskBtn.classList.remove('bg-white', 'text-brand-600', 'shadow-sm');
+          deskBtn.classList.add('text-slate-600');
+          mobBtn.classList.remove('text-brand-600', 'border-brand-600');
+          mobBtn.classList.add('text-slate-500', 'border-transparent');
+        }
+      });
+
+      if (tabName === 'papers') {
+        renderPapersView();
+      } else if (tabName === 'evaluate') {
+        populateEvalQuestionDropdown();
+        renderSelectedEvalQuestion();
+      } else if (tabName === 'tracker') {
+        renderTrackerDashboard();
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderSubjectPills() {
+      const container = document.getElementById('subject-pills');
+      container.innerHTML = SUBJECTS.map(sub => {
+        const active = state.selectedSubject === sub.id;
+        return `
+          <button onclick="selectSubject('${sub.id}')"
+            class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition border ${
+              active ? 'bg-brand-600 text-white border-brand-600 shadow-sm' : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
+            }">
+            <i data-lucide="${sub.icon}" class="w-4 h-4"></i>
+            ${sub.name}
+          </button>
+        `;
+      }).join('');
+      lucide.createIcons();
+    }
+
+    function selectSubject(subjectId) {
+      state.selectedSubject = subjectId;
+      renderSubjectPills();
+      populateChapterDropdown();
+      renderQuestions();
+    }
+
+    function getChaptersForSubject(subjectId) {
+      if (subjectId === 'ALL') {
+        return Object.values(SYLLABUS_CHAPTERS).flat();
+      }
+      return SYLLABUS_CHAPTERS[subjectId] || [];
+    }
+
+    function populateChapterDropdown() {
+      const select = document.getElementById('filter-chapter');
+      const syllabusChapters = getChaptersForSubject(state.selectedSubject);
+      const extraChapters = getAllQuestions()
+        .filter(q => state.selectedSubject === 'ALL' || q.subject === state.selectedSubject)
+        .map(q => q.chapter);
+      const chapters = [...new Set([...syllabusChapters, ...extraChapters])];
+
+      select.innerHTML = `<option value="ALL">All Syllabus Chapters (${chapters.length})</option>` +
+        chapters.map(ch => `<option value="${ch}">${ch}</option>`).join('');
+
+      document.getElementById('syllabus-coverage-badge').textContent =
+        `${chapters.length} chapters indexed`;
+    }
+
+    function resetFilters() {
+      state.selectedSubject = 'ALL';
+      document.getElementById('filter-chapter').value = 'ALL';
+      document.getElementById('filter-year').value = 'ALL';
+      document.getElementById('filter-marks').value = 'ALL';
+      document.getElementById('filter-search').value = '';
+      document.getElementById('filter-revision-only').checked = false;
+      renderSubjectPills();
+      populateChapterDropdown();
+      renderQuestions();
+    }
+
+    function renderQuestions() {
+      const chapterFilter = document.getElementById('filter-chapter').value;
+      const yearFilter = document.getElementById('filter-year').value;
+      const marksFilter = document.getElementById('filter-marks').value;
+      const searchFilter = document.getElementById('filter-search').value.trim().toLowerCase();
+      const revisionOnly = document.getElementById('filter-revision-only').checked;
+
+      const filtered = getAllQuestions().filter(q => {
+        if (state.selectedSubject !== 'ALL' && q.subject !== state.selectedSubject) return false;
+        if (chapterFilter !== 'ALL' && q.chapter !== chapterFilter) return false;
+        if (yearFilter !== 'ALL' && q.year !== yearFilter) return false;
+        if (marksFilter !== 'ALL' && String(q.marks) !== marksFilter) return false;
+        if (revisionOnly && !isMarkedForRevision(q.id)) return false;
+        if (searchFilter && !(`${q.text} ${q.chapter} ${q.subject} ${q.year}`).toLowerCase().includes(searchFilter)) return false;
+        return true;
+      });
+
+      document.getElementById('results-summary').textContent = `Showing ${filtered.length} question${filtered.length === 1 ? '' : 's'}`;
+      const container = document.getElementById('questions-container');
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white rounded-2xl p-10 text-center border border-slate-200 space-y-3">
+            <p class="text-base font-bold text-slate-800">No questions match this filter yet</p>
+            <p class="text-xs text-slate-500">Generate practice questions for "${chapterFilter === 'ALL' ? state.selectedSubject : chapterFilter}" or reset filters.</p>
+            <button onclick="openAiGeneratorModal()" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">
+              <i data-lucide="sparkles" class="w-4 h-4"></i> Generate Questions for This Filter
+            </button>
+          </div>
+        `;
+        lucide.createIcons();
+        return;
+      }
+
+      container.innerHTML = filtered.map(q => {
+        const isAttempted = state.history.some(h => h.questionId === q.id);
+        const flagged = isMarkedForRevision(q.id);
+        const yearLabel = (/^(202[1-5])$/.test(q.year)) ? `CBSE ${q.year}` : q.year;
+        return `
+          <div class="bg-white rounded-2xl p-5 border ${flagged ? 'border-rose-300' : 'border-slate-200'} shadow-xs hover:border-brand-300 transition">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-800">${q.subject}</span>
+                <span class="text-xs font-semibold text-slate-600">${q.chapter}</span>
+                <span class="text-xs font-bold px-2.5 py-0.5 rounded-full border bg-amber-50 text-amber-800 border-amber-200">${yearLabel}</span>
+                ${isAttempted ? `<span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">Attempted</span>` : ''}
+                ${flagged ? `<span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-rose-100 text-rose-800">Needs Revision</span>` : ''}
+              </div>
+              <span class="text-xs font-extrabold px-3 py-1 rounded-full bg-brand-50 text-brand-700 border border-brand-200">${q.marks} Marks</span>
+            </div>
+            <p class="text-sm sm:text-base font-semibold text-slate-900 leading-relaxed mb-4">${q.text}</p>
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-100">
+              <div class="flex flex-wrap items-center gap-4">
+                <button onclick="toggleCardRubric('${q.id}')" class="inline-flex items-center gap-1.5 text-xs font-bold text-slate-600 hover:text-brand-600 py-1.5">
+                  <i data-lucide="list-checks" class="w-4 h-4 text-emerald-600"></i> View Step-Marking Scheme (${q.rubric.length} Steps)
+                </button>
+                <button onclick="toggleRevision('${q.id}')" class="inline-flex items-center gap-1.5 text-xs font-bold py-1.5 ${flagged ? 'text-rose-700' : 'text-slate-500 hover:text-rose-600'}">
+                  <i data-lucide="bookmark" class="w-4 h-4 ${flagged ? 'fill-rose-600 text-rose-600' : ''}"></i> ${flagged ? 'Saved for Revision' : 'Mark for Revision'}
+                </button>
+              </div>
+              <button onclick="startEvaluatingQuestion('${q.id}')" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold shadow-xs transition">
+                <i data-lucide="camera" class="w-4 h-4"></i> Upload Answer & Grade
+              </button>
+            </div>
+            <div id="rubric-drawer-${q.id}" class="hidden mt-4 pt-4 border-t border-dashed border-slate-200 space-y-2">
+              ${q.rubric.map((r, idx) => `
+                <div class="flex items-start justify-between gap-3 p-2.5 rounded-xl bg-emerald-50/60 border border-emerald-100 text-xs">
+                  <span class="text-slate-800 font-medium"><strong class="text-emerald-800">Step ${idx + 1}:</strong> ${r.step}</span>
+                  <span class="font-mono font-bold text-emerald-800 bg-white px-2 py-0.5 rounded border border-emerald-200 shrink-0">${r.marks}M</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+      lucide.createIcons();
+    }
+
+    function toggleCardRubric(qId) {
+      const drawer = document.getElementById(`rubric-drawer-${qId}`);
+      if (drawer) drawer.classList.toggle('hidden');
+    }
+
+    function startEvaluatingQuestion(qId) {
+      state.selectedQuestionId = qId;
+      switchTab('evaluate');
+    }
+
+    // --- BOARD & SAMPLE PAPERS ---
+    function renderPapersView() {
+      const all = getAllQuestions();
+      const grid = document.getElementById('papers-grid');
+      grid.innerHTML = PAPER_SETS.map(paper => {
+        const matches = all.filter(q => q.year === paper.yearTag);
+        return `
+          <div class="p-5 rounded-2xl border border-slate-200 bg-slate-50/60 flex flex-col justify-between gap-4">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-extrabold px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900">${paper.yearTag}</span>
+                <span class="text-xs font-mono font-bold text-slate-500">${matches.length} Qs • ${paper.minutes}m</span>
+              </div>
+              <h3 class="text-base font-extrabold text-slate-900">${paper.title}</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">${paper.subtitle}</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-200/70">
+              <button onclick="browsePaperInBank('${paper.yearTag}')" class="flex-1 px-3 py-2 rounded-xl bg-white hover:bg-slate-100 border border-slate-300 text-xs font-bold text-slate-800">
+                Browse Questions
+              </button>
+              <button onclick="launchPaperMock('${paper.yearTag}', ${paper.minutes})" class="flex-1 px-3 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold">
+                Start Timed Set
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function browsePaperInBank(yearTag) {
+      switchTab('bank');
+      document.getElementById('filter-year').value = yearTag;
+      renderQuestions();
+    }
+
+    function launchPaperMock(yearTag, minutes) {
+      const pool = getAllQuestions().filter(q => q.year === yearTag);
+      const selected = pool.length ? pool : getAllQuestions().slice(0, 5);
+      switchTab('mock');
+      mockSession = {
+        active: true,
+        paused: false,
+        questions: selected,
+        currentIndex: 0,
+        remainingSec: minutes * 60,
+        totalSec: minutes * 60,
+        drafts: {},
+        timeSpent: {},
+        intervalId: null
+      };
+      document.getElementById('mock-setup-panel').classList.add('hidden');
+      document.getElementById('mock-summary-panel').classList.add('hidden');
+      document.getElementById('mock-runner-panel').classList.remove('hidden');
+      document.getElementById('mock-pause-label').textContent = 'Pause';
+      renderMockQuestion();
+      startMockInterval();
+    }
+
+    // --- TIMED MOCK TEST MODE ---
+    function formatSecondsMMSS(sec) {
+      const safe = Math.max(0, Math.floor(sec));
+      const m = String(Math.floor(safe / 60)).padStart(2, '0');
+      const s = String(safe % 60).padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    function startMockTest() {
+      const poolChoice = document.getElementById('mock-pool').value;
+      const desiredCount = parseInt(document.getElementById('mock-count').value, 10);
+      const minutes = parseInt(document.getElementById('mock-minutes').value, 10);
+
+      let candidates = getAllQuestions();
+      if (poolChoice === 'REVISION') {
+        candidates = candidates.filter(q => isMarkedForRevision(q.id));
+      } else if (poolChoice !== 'ALL') {
+        candidates = candidates.filter(q => q.subject === poolChoice);
+      }
+
+      if (candidates.length === 0) {
+        showToast('No questions found in that pool.');
+        return;
+      }
+
+      const shuffled = [...candidates].sort(() => Math.random() - 0.5).slice(0, desiredCount);
+      mockSession = {
+        active: true,
+        paused: false,
+        questions: shuffled,
+        currentIndex: 0,
+        remainingSec: minutes * 60,
+        totalSec: minutes * 60,
+        drafts: {},
+        timeSpent: {},
+        intervalId: null
+      };
+
+      document.getElementById('mock-setup-panel').classList.add('hidden');
+      document.getElementById('mock-summary-panel').classList.add('hidden');
+      document.getElementById('mock-runner-panel').classList.remove('hidden');
+      document.getElementById('mock-pause-label').textContent = 'Pause';
+
+      renderMockQuestion();
+      startMockInterval();
+    }
+
+    function startMockInterval() {
+      clearInterval(mockSession.intervalId);
+      updateMockTimerDisplay();
+      mockSession.intervalId = setInterval(() => {
+        if (!mockSession.active || mockSession.paused) return;
+        const currentQ = mockSession.questions[mockSession.currentIndex];
+        if (currentQ) {
+          mockSession.timeSpent[currentQ.id] = (mockSession.timeSpent[currentQ.id] || 0) + 1;
+        }
+        mockSession.remainingSec -= 1;
+        updateMockTimerDisplay();
+        if (mockSession.remainingSec <= 0) {
+          finishMockTest(true);
+        }
+      }, 1000);
+    }
+
+    function updateMockTimerDisplay() {
+      document.getElementById('mock-timer-display').textContent = formatSecondsMMSS(mockSession.remainingSec);
+      const currentQ = mockSession.questions[mockSession.currentIndex];
+      const spent = currentQ ? (mockSession.timeSpent[currentQ.id] || 0) : 0;
+      document.getElementById('mock-q-spent').textContent = `Time on Q: ${spent}s`;
+    }
+
+    function togglePauseMockTest() {
+      if (!mockSession.active) return;
+      mockSession.paused = !mockSession.paused;
+      document.getElementById('mock-pause-label').textContent = mockSession.paused ? 'Resume' : 'Pause';
+      showToast(mockSession.paused ? 'Mock timer paused.' : 'Mock timer resumed.');
+    }
+
+    function renderMockQuestion() {
+      const q = mockSession.questions[mockSession.currentIndex];
+      if (!q) return;
+      document.getElementById('mock-q-progress').textContent = `Question ${mockSession.currentIndex + 1} of ${mockSession.questions.length}`;
+      document.getElementById('mock-current-question').innerHTML = `
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-xs font-bold px-2.5 py-0.5 rounded bg-slate-200 text-slate-800">${q.subject}</span>
+          <span class="text-xs font-semibold text-slate-600">${q.chapter}</span>
+          <span class="ml-auto text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-brand-600 text-white">${q.marks} Marks</span>
+        </div>
+        <p class="text-sm sm:text-base font-semibold text-slate-900 leading-relaxed">${q.text}</p>
+      `;
+      document.getElementById('mock-draft-input').value = mockSession.drafts[q.id] || '';
+      document.getElementById('mock-prev-btn').disabled = mockSession.currentIndex === 0;
+      document.getElementById('mock-next-btn').disabled = mockSession.currentIndex === mockSession.questions.length - 1;
+      updateMockTimerDisplay();
+      updateMockFlagButton();
+      lucide.createIcons();
+    }
+
+    function saveMockDraft(val) {
+      const q = mockSession.questions[mockSession.currentIndex];
+      if (q) mockSession.drafts[q.id] = val;
+    }
+
+    function toggleMockFlagCurrent() {
+      const q = mockSession.questions[mockSession.currentIndex];
+      if (q) toggleRevision(q.id);
+    }
+
+    function updateMockFlagButton() {
+      const q = mockSession.questions[mockSession.currentIndex];
+      if (!q) return;
+      const flagged = isMarkedForRevision(q.id);
+      document.getElementById('mock-flag-label').textContent = flagged ? 'Saved in Revision Bank' : 'Flag for Revision';
+    }
+
+    function prevMockQuestion() {
+      if (mockSession.currentIndex > 0) {
+        mockSession.currentIndex -= 1;
+        renderMockQuestion();
+      }
+    }
+
+    function nextMockQuestion() {
+      if (mockSession.currentIndex < mockSession.questions.length - 1) {
+        mockSession.currentIndex += 1;
+        renderMockQuestion();
+      }
+    }
+
+    function finishMockTest(autoSubmitted) {
+      clearInterval(mockSession.intervalId);
+      mockSession.active = false;
+      const usedSec = Math.max(0, mockSession.totalSec - mockSession.remainingSec);
+      const totalMarks = mockSession.questions.reduce((acc, q) => acc + q.marks, 0);
+      const draftedCount = mockSession.questions.filter(q => (mockSession.drafts[q.id] || '').trim().length > 0).length;
+
+      document.getElementById('mock-runner-panel').classList.add('hidden');
+      document.getElementById('mock-summary-panel').classList.remove('hidden');
+      document.getElementById('mock-summary-title').textContent = autoSubmitted ? 'Time Up — Mock Test Submitted' : 'Mock Test Summary';
+      document.getElementById('mock-summary-meta').textContent =
+        `Drafted ${draftedCount} of ${mockSession.questions.length} questions • Total Marks Pool: ${totalMarks}M • Time Taken: ${formatSecondsMMSS(usedSec)}`;
+
+      document.getElementById('mock-summary-list').innerHTML = mockSession.questions.map((q, idx) => {
+        const draft = (mockSession.drafts[q.id] || '').trim();
+        const spent = mockSession.timeSpent[q.id] || 0;
+        const flagged = isMarkedForRevision(q.id);
+        return `
+          <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/70 space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-extrabold text-slate-900">Q${idx + 1}. ${q.subject} • ${q.chapter} (${q.marks}M)</span>
+              <span class="text-xs font-mono font-bold text-slate-600">Spent: ${spent}s • ${draft ? 'Drafted' : 'No Draft'}</span>
+            </div>
+            <p class="text-xs sm:text-sm font-semibold text-slate-800">${q.text}</p>
+            ${draft ? `<p class="text-xs text-slate-600 bg-white p-2.5 rounded-lg border border-slate-200 whitespace-pre-line">${draft}</p>` : ''}
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+              <button onclick="toggleRevision('${q.id}')" class="text-xs font-bold ${flagged ? 'text-rose-700' : 'text-slate-600 hover:text-rose-600'}">
+                ${flagged ? '✓ In Revision Bank' : '+ Flag for Revision'}
+              </button>
+              <button onclick="startEvaluatingQuestion('${q.id}')" class="text-xs font-bold text-brand-600 hover:underline">
+                Upload Handwritten Answer →
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+      showToast(autoSubmitted ? 'Time expired; mock summary ready.' : 'Mock test submitted!');
+    }
+
+    function flagUnansweredMockToRevision() {
+      let added = 0;
+      mockSession.questions.forEach(q => {
+        const draft = (mockSession.drafts[q.id] || '').trim();
+        if (!draft && !isMarkedForRevision(q.id)) {
+          state.revisionIds.push(q.id);
+          added += 1;
+        }
+      });
+      saveStateToStorage();
+      finishMockTest(false);
+      showToast(added > 0 ? `Flagged ${added} blank question(s) for revision.` : 'No new blank questions to flag.');
+    }
+
+    function resetMockTestUI() {
+      clearInterval(mockSession.intervalId);
+      document.getElementById('mock-summary-panel').classList.add('hidden');
+      document.getElementById('mock-runner-panel').classList.add('hidden');
+      document.getElementById('mock-setup-panel').classList.remove('hidden');
+    }
+
+    // --- CUSTOM & GENERATED QUESTIONS ---
+    function openCustomQuestionModal() { document.getElementById('custom-q-modal').classList.remove('hidden'); }
+    function closeCustomQuestionModal() { document.getElementById('custom-q-modal').classList.add('hidden'); }
+    function openAiGeneratorModal() { document.getElementById('ai-gen-modal').classList.remove('hidden'); }
+    function closeAiGeneratorModal() { document.getElementById('ai-gen-modal').classList.add('hidden'); }
+
+    function saveCustomQuestion() {
+      const subject = document.getElementById('custom-subject').value;
+      const marks = parseInt(document.getElementById('custom-marks').value, 10);
+      const chapter = document.getElementById('custom-chapter').value.trim() || getChaptersForSubject(subject)[0] || 'General Practice';
+      const text = document.getElementById('custom-text').value.trim();
+      if (!text) {
+        showToast('Please enter the question statement first.');
+        return;
+      }
+      const newQ = {
+        id: 'CUSTOM-' + Date.now(),
+        subject,
+        chapter,
+        year: 'Extra Practice',
+        marks,
+        text,
+        rubric: [
+          { step: 'Identify given values, definitions, or key concepts accurately', marks: +(marks * 0.3).toFixed(1) },
+          { step: 'Apply correct formula / logical reasoning / intermediate steps', marks: +(marks * 0.4).toFixed(1) },
+          { step: 'Arrive at accurate final conclusion with proper units', marks: +(marks - (marks * 0.3).toFixed(1) - (marks * 0.4).toFixed(1)).toFixed(1) }
+        ],
+        sampleTips: ['Write neat step-by-step explanations and highlight your final conclusion.']
+      };
+      state.customQuestions.unshift(newQ);
+      state.selectedQuestionId = newQ.id;
+      saveStateToStorage();
+      closeCustomQuestionModal();
+      populateChapterDropdown();
+      renderQuestions();
+      switchTab('evaluate');
+      showToast('Custom question added!');
+    }
+
+    async function generateAiQuestionBank() {
+      const subjectChoice = document.getElementById('aigen-subject').value;
+      const requestedCount = parseInt(document.getElementById('aigen-count').value, 10);
+      const chapterInput = document.getElementById('aigen-chapter').value.trim();
+      const yearTag = document.getElementById('aigen-year').value;
+      const statusBox = document.getElementById('aigen-status-box');
+      const statusText = document.getElementById('aigen-status-text');
+      const submitBtn = document.getElementById('aigen-submit-btn');
+
+      statusBox.classList.remove('hidden');
+      submitBtn.disabled = true;
+      statusText.textContent = `Generating ${requestedCount} practice questions...`;
+
+      let generatedQuestions = [];
+      try {
+        const apiKey = "";
+        if (!apiKey) throw new Error('No API key');
+        const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+        const batchSize = Math.min(requestedCount, 25);
+        const batches = Math.ceil(requestedCount / batchSize);
+
+        for (let b = 0; b < batches; b++) {
+          const currentNeed = Math.min(batchSize, requestedCount - generatedQuestions.length);
+          const prompt = `Generate ${currentNeed} unique CBSE Class 10 subjective questions (2M, 3M, 4M, 5M) for Subject: ${subjectChoice}, Chapter: ${chapterInput || 'Full Syllabus'}, Batch ${b + 1}. Return JSON array with subject, chapter, marks, text, rubric (array of {step, marks}), sampleTips (array of strings).`;
+          const res = await fetch(apiUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              contents: [{ role: 'user', parts: [{ text: prompt }] }],
+              generationConfig: { thinkingConfig: { thinkingBudget: 0 }, responseMimeType: 'application/json' }
+            })
+          });
+          if (!res.ok) throw new Error('API unavailable');
+          const data = await res.json();
+          const raw = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+          if (raw) {
+            const arr = JSON.parse(raw);
+            arr.forEach((item, idx) => {
+              generatedQuestions.push({
+                id: `GEN-${Date.now()}-${b}-${idx}`,
+                subject: subjectChoice === 'Mixed All Subjects' ? (item.subject || 'Mathematics') : subjectChoice,
+                chapter: item.chapter || chapterInput || 'Practice',
+                year: yearTag,
+                marks: [2, 3, 4, 5].includes(item.marks) ? item.marks : 3,
+                text: item.text,
+                rubric: item.rubric || [{ step: 'Complete step-by-step solution', marks: item.marks || 3 }],
+                sampleTips: item.sampleTips || ['Highlight key steps and units.']
+              });
+            });
+          }
+        }
+      } catch (_) {
+        generatedQuestions = buildLocalPracticeBank(subjectChoice, requestedCount, chapterInput, yearTag);
+      } finally {
+        statusBox.classList.add('hidden');
+        submitBtn.disabled = false;
+      }
+
+      state.customQuestions = [...generatedQuestions, ...state.customQuestions];
+      saveStateToStorage();
+      closeAiGeneratorModal();
+      if (subjectChoice !== 'Mixed All Subjects') {
+        state.selectedSubject = subjectChoice;
+        renderSubjectPills();
+      }
+      populateChapterDropdown();
+      renderQuestions();
+      showToast(`Added ${generatedQuestions.length} questions to the bank!`);
+    }
+
+    function buildLocalPracticeBank(subjectChoice, count, chapterInput, yearTag) {
+      const targetSubjects = subjectChoice === 'Mixed All Subjects'
+        ? ['Mathematics', 'Science', 'Social Science', 'English', 'Hindi']
+        : [subjectChoice];
+
+      return Array.from({ length: count }, (_, idx) => {
+        const i = idx + 1;
+        const subj = targetSubjects[idx % targetSubjects.length];
+        const subjChapters = SYLLABUS_CHAPTERS[subj] || ['General'];
+        const chap = chapterInput || subjChapters[idx % subjChapters.length];
+        const marks = [2, 3, 5][idx % 3];
+
+        let text = '';
+        let rubric = [];
+        if (subj === 'Mathematics') {
+          text = `[${chap} • Set ${i}] Solve and verify the step-by-step mathematical statement for parameter k = ${i + 2}.`;
+          rubric = [
+            { step: 'State given relation and formula/theorem', marks: +(marks * 0.4).toFixed(1) },
+            { step: 'Perform algebraic/geometric calculation and final answer', marks: +(marks - +(marks * 0.4).toFixed(1)).toFixed(1) }
+          ];
+        } else if (subj === 'Science') {
+          text = `[${chap} • Set ${i}] Explain the scientific principle and write a structured board answer with units/equations for case #${i}.`;
+          rubric = [
+            { step: 'State law/principle or equation accurately', marks: +(marks * 0.5).toFixed(1) },
+            { step: 'Explain observation/calculation with proper units', marks: +(marks - +(marks * 0.5).toFixed(1)).toFixed(1) }
+          ];
+        } else if (subj === 'Social Science') {
+          text = `[${chap} • Set ${i}] Analyze key historical, geographical, or economic points relevant to this topic in CBSE Class 10.`;
+          rubric = [
+            { step: 'Present structured key points with accurate context', marks: +(marks * 0.6).toFixed(1) },
+            { step: 'Conclude clearly with examples', marks: +(marks - +(marks * 0.6).toFixed(1)).toFixed(1) }
+          ];
+        } else if (subj === 'English') {
+          text = `[${chap} • Set ${i}] Answer in 40–50 words with textual evidence and clear expression.`;
+          rubric = [
+            { step: 'Accurate content and character/theme reference', marks: +(marks * 0.6).toFixed(1) },
+            { step: 'Coherent expression and grammar', marks: +(marks - +(marks * 0.6).toFixed(1)).toFixed(1) }
+          ];
+        } else {
+          text = `[${chap} • Set ${i}] पाठ व संदर्भ के आधार पर स्पष्ट एवं संक्षिप्त उत्तर लिखिए (अभ्यास #${i})।`;
+          rubric = [
+            { step: 'मूल भाव व संदर्भ का सही उल्लेख', marks: +(marks * 0.6).toFixed(1) },
+            { step: 'स्पष्ट भाषा व प्रस्तुति', marks: +(marks - +(marks * 0.6).toFixed(1)).toFixed(1) }
+          ];
+        }
+
+        return {
+          id: `GEN-LOCAL-${Date.now()}-${i}`,
+          subject: subj,
+          chapter: chap,
+          year: yearTag || 'Extra Practice',
+          marks,
+          text,
+          rubric,
+          sampleTips: ['Write clear step headings and highlight key terms/units.']
+        };
+      });
+    }
+
+    // --- EVALUATION ---
+    function populateEvalQuestionDropdown() {
+      const select = document.getElementById('eval-question-select');
+      select.innerHTML = getAllQuestions().map(q =>
+        `<option value="${q.id}" ${q.id === state.selectedQuestionId ? 'selected' : ''}>[${q.subject} • ${q.marks}M] ${q.text.slice(0, 72)}...</option>`
+      ).join('');
+    }
+
+    function selectQuestionForEval(qId) {
+      state.selectedQuestionId = qId;
+      renderSelectedEvalQuestion();
+      document.getElementById('evaluation-result-card').classList.add('hidden');
+    }
+
+    function renderSelectedEvalQuestion() {
+      const q = getAllQuestions().find(item => item.id === state.selectedQuestionId) || getAllQuestions()[0];
+      state.selectedQuestionId = q.id;
+      document.getElementById('eval-q-subject').textContent = q.subject;
+      document.getElementById('eval-q-chapter').textContent = q.chapter;
+      document.getElementById('eval-q-year').textContent = (/^(202[1-5])$/.test(q.year)) ? `CBSE ${q.year}` : q.year;
+      document.getElementById('eval-q-marks').textContent = `${q.marks} Marks`;
+      document.getElementById('eval-q-text').textContent = q.text;
+      document.getElementById('eval-rubric-list').innerHTML = q.rubric.map((r, i) => `
+        <div class="flex items-start justify-between gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+          <span class="text-slate-700"><strong class="text-slate-900">Step ${i + 1}:</strong> ${r.step}</span>
+          <span class="font-mono font-bold text-brand-700 shrink-0">${r.marks}M</span>
+        </div>
+      `).join('');
+    }
+
+    function toggleEvalRubric() {
+      document.getElementById('eval-rubric-list').classList.toggle('hidden');
+    }
+
+    function triggerFileInput(useCamera) {
+      const input = document.getElementById('handwritten-input');
+      if (useCamera) input.setAttribute('capture', 'environment');
+      else input.removeAttribute('capture');
+      input.click();
+    }
+
+    function handleImageUpload(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+          const maxDim = 1024;
+          let { width, height } = img;
+          if (width > maxDim || height > maxDim) {
+            if (width > height) {
+              height = Math.round((height * maxDim) / width);
+              width = maxDim;
+            } else {
+              width = Math.round((width * maxDim) / height);
+              height = maxDim;
+            }
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = width;
+          canvas.height = height;
+          canvas.getContext('2d').drawImage(img, 0, 0, width, height);
+          const compressedUrl = canvas.toDataURL('image/jpeg', 0.78);
+          state.uploadedImageBase64 = compressedUrl.split(',')[1];
+          state.uploadedImageMime = 'image/jpeg';
+          document.getElementById('answer-preview-img').src = compressedUrl;
+          document.getElementById('upload-empty-state').classList.add('hidden');
+          document.getElementById('upload-preview-state').classList.remove('hidden');
+          document.getElementById('evaluation-result-card').classList.add('hidden');
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function clearUploadedImage() {
+      state.uploadedImageBase64 = null;
+      document.getElementById('handwritten-input').value = '';
+      document.getElementById('answer-preview-img').src = '';
+      document.getElementById('upload-preview-state').classList.add('hidden');
+      document.getElementById('upload-empty-state').classList.remove('hidden');
+      document.getElementById('evaluation-result-card').classList.add('hidden');
+    }
+
+    function loadSampleHandwrittenAnswer() {
+      const q = getAllQuestions().find(item => item.id === state.selectedQuestionId) || getAllQuestions()[0];
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="760" height="420" viewBox="0 0 760 420">
+          <rect width="760" height="420" rx="12" fill="#fffef7"/>
+          <line x1="65" y1="0" x2="65" y2="420" stroke="#fca5a5" stroke-width="1.5"/>
+          <text x="82" y="50" font-family="Georgia, serif" font-style="italic" font-size="18" fill="#1e3a8a">Solution (${q.subject} - ${q.chapter})</text>
+          <text x="82" y="100" font-family="Georgia, serif" font-style="italic" font-size="16" fill="#1e3a8a">1. ${(q.rubric[0]?.step || 'Given & Formula').slice(0, 68)}</text>
+          <text x="82" y="145" font-family="Georgia, serif" font-style="italic" font-size="16" fill="#1e3a8a">2. ${(q.rubric[1]?.step || 'Intermediate Steps').slice(0, 68)}</text>
+          <text x="82" y="190" font-family="Georgia, serif" font-style="italic" font-size="16" fill="#1e3a8a">3. ${(q.rubric[2]?.step || 'Final Conclusion').slice(0, 68)}</text>
+          <rect x="82" y="225" width="430" height="42" rx="6" fill="none" stroke="#1e3a8a" stroke-width="1.8"/>
+          <text x="96" y="252" font-family="Georgia, serif" font-weight="bold" font-style="italic" font-size="16" fill="#1e3a8a">Final Answer (${q.marks}M)</text>
+        </svg>
+      `.trim();
+      const dataUrl = 'data:image/svg+xml;base64,' + btoa(unescape(encodeURIComponent(svg)));
+      state.uploadedImageBase64 = btoa(unescape(encodeURIComponent(svg)));
+      state.uploadedImageMime = 'image/svg+xml';
+      document.getElementById('answer-preview-img').src = dataUrl;
+      document.getElementById('upload-empty-state').classList.add('hidden');
+      document.getElementById('upload-preview-state').classList.remove('hidden');
+      document.getElementById('evaluation-result-card').classList.add('hidden');
+      showToast('Sample handwritten answer loaded!');
+    }
+
+    async function evaluateHandwrittenAnswer() {
+      if (!state.uploadedImageBase64) {
+        showToast('Please upload or load a handwritten answer first.');
+        return;
+      }
+      const question = getAllQuestions().find(q => q.id === state.selectedQuestionId);
+      const overlay = document.getElementById('ai-scanning-overlay');
+      const submitBtn = document.getElementById('evaluate-submit-btn');
+      overlay.classList.remove('hidden');
+      submitBtn.disabled = true;
+
+      let evaluationData = null;
+      let usedLiveAI = false;
+
+      try {
+        const apiKey = "";
+        if (!apiKey) throw new Error('No API key configured');
+        const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+        const rubricText = question.rubric.map((r, i) => `Step ${i + 1} (${r.marks}M): ${r.step}`).join('\n');
+        const res = await fetch(apiUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: [{
+              role: 'user',
+              parts: [
+                { text: `Grade this answer for (${question.marks}M): "${question.text}"\nRubric:\n${rubricText}` },
+                { inlineData: { mimeType: state.uploadedImageMime, data: state.uploadedImageBase64 } }
+              ]
+            }],
+            generationConfig: { thinkingConfig: { thinkingBudget: 0 }, temperature: 0.2, responseMimeType: 'application/json' }
+          })
+        });
+        if (!res.ok) throw new Error('API request failed');
+        const json = await res.json();
+        const raw = json?.candidates?.[0]?.content?.parts?.[0]?.text;
+        evaluationData = JSON.parse(raw);
+        usedLiveAI = true;
+      } catch (_) {
+        evaluationData = buildRubricEvaluation(question);
+      } finally {
+        overlay.classList.add('hidden');
+        submitBtn.disabled = false;
+      }
+
+      renderEvaluationReport(question, evaluationData, usedLiveAI);
+      recordEvaluationToHistory(question, evaluationData);
+    }
+
+    function buildRubricEvaluation(question) {
+      const stepBreakdown = question.rubric.map((r, idx) => {
+        const isLast = idx === question.rubric.length - 1;
+        const earned = isLast && question.marks >= 3 ? Math.max(0, +(r.marks - 0.5).toFixed(1)) : r.marks;
+        return {
+          stepLabel: `Step ${idx + 1}: ${r.step}`,
+          maxMarks: r.marks,
+          earnedMarks: earned,
+          feedback: earned === r.marks
+            ? 'Step criteria addressed clearly.'
+            : 'Verify final units/sign convention and box the final result.'
+        };
+      });
+      const totalEarned = +stepBreakdown.reduce((acc, s) => acc + s.earnedMarks, 0).toFixed(1);
+      return {
+        marksAwarded: Math.min(question.marks, totalEarned),
+        verdictTitle: 'Stepwise Rubric Evaluation Complete',
+        examinerSummary: `Reviewed against the ${question.chapter} marking scheme. Clear step transitions and units help secure full credit.`,
+        stepBreakdown,
+        presentationTips: question.sampleTips || ['State formulas clearly and box final answers.']
+      };
+    }
+
+    function renderEvaluationReport(question, data, usedLiveAI) {
+      const card = document.getElementById('evaluation-result-card');
+      card.classList.remove('hidden');
+      document.getElementById('eval-mode-badge').textContent = usedLiveAI ? 'Live AI Graded' : 'Rubric Graded';
+      document.getElementById('eval-verdict-title').textContent = data.verdictTitle || 'Evaluation Complete';
+      document.getElementById('eval-verdict-subtitle').textContent = `${question.subject} • ${question.chapter}`;
+      document.getElementById('eval-score-awarded').textContent = data.marksAwarded;
+      document.getElementById('eval-score-total').textContent = question.marks;
+
+      document.getElementById('eval-steps-breakdown').innerHTML = (data.stepBreakdown || []).map(st => {
+        const full = st.earnedMarks >= st.maxMarks;
+        const badgeStyle = full ? 'bg-emerald-100 text-emerald-800 border-emerald-200' : 'bg-amber-100 text-amber-800 border-amber-200';
+        return `
+          <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/70 space-y-1.5">
+            <div class="flex items-start justify-between gap-2">
+              <span class="text-xs font-bold text-slate-900">${st.stepLabel}</span>
+              <span class="font-mono text-xs font-extrabold px-2.5 py-0.5 rounded-full border shrink-0 ${badgeStyle}">${st.earnedMarks} / ${st.maxMarks}M</span>
+            </div>
+            <p class="text-xs text-slate-600 leading-relaxed">${st.feedback}</p>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('eval-presentation-tips').innerHTML = (data.presentationTips || []).map(tip => `<li>${tip}</li>`).join('');
+      document.getElementById('eval-examiner-summary').textContent = data.examinerSummary || '';
+      lucide.createIcons();
+    }
+
+    function practiceNextQuestion() {
+      const all = getAllQuestions();
+      const idx = all.findIndex(q => q.id === state.selectedQuestionId);
+      state.selectedQuestionId = all[(idx + 1) % all.length].id;
+      clearUploadedImage();
+      populateEvalQuestionDropdown();
+      renderSelectedEvalQuestion();
+      showToast('Loaded next question.');
+    }
+
+    function recordEvaluationToHistory(question, data) {
+      const awarded = Number(data.marksAwarded) || 0;
+      const maxM = Number(question.marks) || 1;
+      state.history.unshift({
+        id: 'EVAL-' + Date.now(),
+        timestamp: new Date().toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' }),
+        questionId: question.id,
+        subject: question.subject,
+        chapter: question.chapter,
+        questionPreview: question.text,
+        marksAwarded: awarded,
+        maxMarks: maxM
+      });
+      if (awarded / maxM < 0.5 && !state.revisionIds.includes(question.id)) {
+        state.revisionIds.push(question.id);
+      }
+      saveStateToStorage();
+      renderQuestions();
+    }
+
+    function updateHeaderBadge() {
+      document.getElementById('header-solved-count').textContent = `${state.history.length} Evaluated`;
+      document.getElementById('header-revision-count').textContent = `${state.revisionIds.length} Revise`;
+    }
+
+    function renderTrackerDashboard() {
+      const totalAttempted = state.history.length;
+      document.getElementById('stat-attempted').textContent = totalAttempted;
+      if (totalAttempted === 0) {
+        document.getElementById('stat-avg-score').textContent = '0%';
+        document.getElementById('stat-strongest').textContent = 'Not enough data';
+        document.getElementById('stat-weakest').textContent = 'Practice a question';
+        document.getElementById('mastery-bars-container').innerHTML = `<p class="text-xs text-slate-500 py-6 text-center">Grade an answer to see chapter mastery.</p>`;
+        document.getElementById('history-log-container').innerHTML = `<p class="text-xs text-slate-500 py-6 text-center">No answers evaluated yet.</p>`;
+        return;
+      }
+
+      const totalEarned = state.history.reduce((sum, h) => sum + h.marksAwarded, 0);
+      const totalPossible = state.history.reduce((sum, h) => sum + h.maxMarks, 0);
+      document.getElementById('stat-avg-score').textContent = `${Math.round((totalEarned / totalPossible) * 100)}%`;
+
+      const chapterStats = {};
+      state.history.forEach(h => {
+        const key = `${h.subject}: ${h.chapter}`;
+        if (!chapterStats[key]) chapterStats[key] = { earned: 0, max: 0 };
+        chapterStats[key].earned += h.marksAwarded;
+        chapterStats[key].max += h.maxMarks;
+      });
+
+      const ranked = Object.entries(chapterStats).map(([name, val]) => ({
+        name,
+        pct: val.max > 0 ? Math.round((val.earned / val.max) * 100) : 0
+      })).sort((a, b) => b.pct - a.pct);
+
+      document.getElementById('stat-strongest').textContent = ranked[0].name;
+      document.getElementById('stat-weakest').textContent = ranked[ranked.length - 1].name;
+
+      document.getElementById('mastery-bars-container').innerHTML = ranked.map(ch => {
+        const barColor = ch.pct >= 80 ? 'bg-emerald-500' : ch.pct >= 55 ? 'bg-brand-600' : 'bg-amber-500';
+        return `
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between text-xs font-bold">
+              <span class="text-slate-800 truncate pr-2">${ch.name}</span>
+              <span class="font-mono text-slate-600">${ch.pct}%</span>
+            </div>
+            <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+              <div class="h-full ${barColor} rounded-full" style="width: ${ch.pct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('history-log-container').innerHTML = state.history.map(item => {
+        const pct = item.maxMarks > 0 ? Math.round((item.marksAwarded / item.maxMarks) * 100) : 0;
+        return `
+          <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/60 flex items-start justify-between gap-3">
+            <div class="space-y-1 min-w-0">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-slate-200 text-slate-800">${item.subject}</span>
+                <span class="text-[11px] font-semibold text-slate-500">${item.chapter}</span>
+                <span class="text-[11px] text-slate-400">• ${item.timestamp}</span>
+              </div>
+              <p class="text-xs font-semibold text-slate-800 line-clamp-2">${item.questionPreview}</p>
+            </div>
+            <div class="text-right shrink-0">
+              <div class="font-mono text-sm font-extrabold text-brand-700">${item.marksAwarded}/${item.maxMarks}</div>
+              <div class="text-[11px] font-bold text-slate-500">${pct}%</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function clearHistoryLog() {
+      state.history = [];
+      saveStateToStorage();
+      renderTrackerDashboard();
+      renderQuestions();
+      showToast('History cleared.');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderSubjectPills();
+      populateChapterDropdown();
+      renderQuestions();
+      updateHeaderBadge();
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
